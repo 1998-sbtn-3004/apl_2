@@ -1,0 +1,22 @@
+services:
+  # --- Service 1: Parkplatz-App ---
+  parking-app:
+    build: ./app
+    container_name: parking-logic
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - CAMERA_URL=http://stream-server:80/live/alex.m3u8
+    depends_on:
+      - stream-server
+
+  # --- Service 2: RTMP-Stream-Server ---
+  stream-server:
+    image: alfg/nginx-rtmp
+    container_name: parking-streamer
+    restart: always
+    ports:
+      - "1935:1935" # RTMP-Port
+      - "8080:80" # HTTP-Port (für HLS/m3u8)

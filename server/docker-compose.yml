@@ -1,0 +1,36 @@
+services:
+  # RTMP server for DJI drone to stream video into
+  nginx-rtmp:
+    #image: tiangolo/nginx-rtmp
+    image: alfg/nginx-rtmp:latest
+    container_name: nginx-rtmp
+    ports:
+      - "1935:1935" # RTMP port
+      - "8080:80"
+#    volumes:
+#      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    restart: unless-stopped
+
+#  # FastAPI + YOLOv8 inference server
+#  yolov8-api:
+#    build:
+#      context: ./fastapi-server
+#      dockerfile: Dockerfile
+#    container_name: yolov8-api
+#    environment:
+#      - RTMP_URL=rtmp://nginx-rtmp:1935/live/stream
+#    ports:
+#      - "8000:8000"
+#    depends_on:
+#      - nginx-rtmp
+## notebook hat keine GPU
+##    deploy:
+##      resources:
+##        reservations:
+##          devices:
+##            - capabilities: [gpu]
+#    restart: unless-stopped
+
+#networks:
+#  default:
+#    driver: bridge

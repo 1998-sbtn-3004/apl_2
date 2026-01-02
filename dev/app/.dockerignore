@@ -1,0 +1,21 @@
+# Git Dateien ignorieren
+.git
+.gitignore
+
+# Python Cache und Venv ignorieren
+__pycache__
+*.pyc
+venv/
+.env
+.pytest_cache/
+
+# Falls du Docker-Artefakte hast
+Dockerfile
+docker-compose.yml
+
+# IDE Einstellungen
+.vscode/
+.idea/
+
+# Optional: Wenn die Video-Testdateien riesig sind und du sie nicht im Image brauchst:
+# test/
